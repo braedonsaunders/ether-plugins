@@ -11,6 +11,8 @@ capabilities:
   - livetv_channels
 permissions:
   network:
+    - "api.pluto.tv"
+    - "boot.pluto.tv"
     - "*.pluto.tv"
     - "*.plutotv.net"
 versions:
