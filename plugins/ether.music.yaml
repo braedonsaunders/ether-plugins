@@ -23,6 +23,11 @@ permissions:
         - v3.sg.media-imdb.com
     sources: search
 versions:
+    - version: 0.3.2
+      url: https://github.com/braedonsaunders/ether-plugin-music/releases/download/v0.3.2/ether.music-0.3.2.etherpkg
+      sha256: 2415b9c025f2f8ec687ccacde518100aeda27ea9bb1399b3be96f46916167314
+      releasedAt: "2026-11-30T19:33:58Z"
+      minEther: 0.3.21
     - version: 0.3.1
       url: https://github.com/braedonsaunders/ether-plugin-music/releases/download/v0.3.1/ether.music-0.3.1.etherpkg
       sha256: 5ddba6a6679e3404d549757228098aadf5e8677f96b348f973c4b78fafafe029
