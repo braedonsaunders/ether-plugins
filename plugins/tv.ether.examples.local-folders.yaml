@@ -14,6 +14,11 @@ permissions:
   folders: read
   catalog: read
 versions:
+  - version: 1.3.0
+    url: https://github.com/braedonsaunders/ether-plugins/releases/download/tv.ether.examples.local-folders-v1.3.0/tv.ether.examples.local-folders-1.3.0.etherpkg
+    sha256: 4c108aa87079b61b42025a0e80032939d3c7c292b74c3212c901f1967e8c6e53
+    releasedAt: "2026-11-30T04:15:03Z"
+    minEther: 0.3.28
   - version: 1.0.0
     url: https://github.com/braedonsaunders/ether-plugins/releases/download/tv.ether.examples.local-folders-v1.0.0/tv.ether.examples.local-folders-1.0.0.etherpkg
     sha256: 74cb894dd1713c638e449f7a7a05ea1c8a020bb6ec750ef25efca0c91f3bb4af
