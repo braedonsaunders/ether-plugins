@@ -3,3 +3,4 @@
 braedonsaunders/ether-plugin-music
 braedonsaunders/ether-plugin-books
 braedonsaunders/ether-plugin-sports
+braedonsaunders/ether-plugin-games
