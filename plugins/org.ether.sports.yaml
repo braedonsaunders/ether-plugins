@@ -17,6 +17,11 @@ permissions:
         - site.web.api.espn.com
         - a.espncdn.com
 versions:
+    - version: 2.0.5
+      url: https://github.com/braedonsaunders/ether-plugin-sports/releases/download/v2.0.5/org.ether.sports-2.0.5.etherpkg
+      sha256: f8a04e5d4abb1d97864bcfbd91caa62c5f3549b92faddcaaf8ce6b8005053902
+      releasedAt: "2026-12-03T14:21:37Z"
+      minEther: 0.3.21
     - version: 2.0.4
       url: https://github.com/braedonsaunders/ether-plugin-sports/releases/download/v2.0.4/org.ether.sports-2.0.4.etherpkg
       sha256: 907a26617b79d7238e77f6f9f67e453828cb1f259d9e6b526f2da0d1e87dd4ec
