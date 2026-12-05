@@ -25,6 +25,13 @@ permissions:
         - query.wikidata.org
     folders: read
     sources: acquire
+    viewers:
+        watch_history: own_items
+    secrets:
+        - igdbClientId
+        - igdbClientSecret
+        - igdbAccessToken
+        - rawgKey
 versions:
     - version: 1.1.0
       url: https://github.com/braedonsaunders/ether-plugin-games/releases/download/v1.1.0/org.ether.games-1.1.0.etherpkg
