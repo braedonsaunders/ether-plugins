@@ -1,0 +1,33 @@
+id: org.ether.games
+name: Games
+summary: Browse and play games in Vela.
+description: Discover games, play from your folders and configured sources, and resume your progress across devices.
+kind: content
+category: sources
+repo: https://github.com/braedonsaunders/ether-plugin-games
+author: Ether
+license: MIT
+capabilities:
+    - catalog_provider
+    - ui
+    - screens
+    - kind_resolver
+permissions:
+    network:
+        - github.com
+        - release-assets.githubusercontent.com
+        - api.igdb.com
+        - id.twitch.tv
+        - api.rawg.io
+        - images.igdb.com
+        - media.rawg.io
+        - hh3.gbdev.io
+        - query.wikidata.org
+    folders: read
+    sources: acquire
+versions:
+    - version: 1.1.0
+      url: https://github.com/braedonsaunders/ether-plugin-games/releases/download/v1.1.0/org.ether.games-1.1.0.etherpkg
+      sha256: 445030909f92cc87d72c2d873f83c0c9eeb0bc89954b8ad5587fc65d92eda5b9
+      releasedAt: "2026-12-05T22:09:33Z"
+      minEther: 0.3.30
