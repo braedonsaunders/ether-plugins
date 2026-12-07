@@ -33,6 +33,11 @@ permissions:
         - igdbAccessToken
         - rawgKey
 versions:
+    - version: 1.1.1
+      url: https://github.com/braedonsaunders/ether-plugin-games/releases/download/v1.1.1/org.ether.games-1.1.1.etherpkg
+      sha256: 6a6aec45f810df9178ebe7e3fc29cc992eeb1e4831c90847e61b8995393ad4f4
+      releasedAt: "2026-12-07T22:26:38Z"
+      minEther: 0.3.30
     - version: 1.1.0
       url: https://github.com/braedonsaunders/ether-plugin-games/releases/download/v1.1.0/org.ether.games-1.1.0.etherpkg
       sha256: 445030909f92cc87d72c2d873f83c0c9eeb0bc89954b8ad5587fc65d92eda5b9
