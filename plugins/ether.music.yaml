@@ -32,6 +32,11 @@ permissions:
         - qobuzSession
     sources: search
 versions:
+    - version: 0.4.4
+      url: https://github.com/braedonsaunders/ether-plugin-music/releases/download/v0.4.4/ether.music-0.4.4.etherpkg
+      sha256: 8a424bcd4a10ff519994c1b57ae65ffa9d6e9cc9dd7028d5d7b203b254f6367f
+      releasedAt: "2026-12-10T19:09:59Z"
+      minEther: 0.3.33
     - version: 0.4.3
       url: https://github.com/braedonsaunders/ether-plugin-music/releases/download/v0.4.3/ether.music-0.4.3.etherpkg
       sha256: bef6f08696557b5f5f9cf36293ac6e9e95d8d11c8f08a566cac606965dc3d038
