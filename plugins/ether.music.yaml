@@ -21,6 +21,15 @@ permissions:
         - '*.archive.org'
         - lrclib.net
         - v3.sg.media-imdb.com
+        - www.qobuz.com
+        - play.qobuz.com
+        - streaming-qobuz-std.akamaized.net
+    secrets:
+        - qobuzEmail
+        - qobuzPassword
+        - qobuzToken
+        - qobuzApp
+        - qobuzSession
     sources: search
 versions:
     - version: 0.4.1
