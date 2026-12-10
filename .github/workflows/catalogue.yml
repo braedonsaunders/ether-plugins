@@ -23,6 +23,8 @@ jobs:
       # Optional fallback Ether release for legacy plugin versions predating
       # a hard cut (e.g. Sports 1.0.x sections before 0.3.21).
       LEGACY_ETHER_REF: ${{ vars.LEGACY_ETHER_REF || 'v0.3.20' }}
+      BETA_ETHER_REF: ${{ vars.BETA_ETHER_REF }}
+      BETA_ETHER_VERSION: ${{ vars.BETA_ETHER_VERSION }}
     steps:
       - uses: actions/checkout@v4
       - name: Fetch the pinned Ether tools
@@ -38,6 +40,13 @@ jobs:
           repository: braedonsaunders/ether
           ref: ${{ env.LEGACY_ETHER_REF }}
           path: .ether-legacy
+      - name: Fetch the beta Ether kit
+        if: env.BETA_ETHER_REF != ''
+        uses: actions/checkout@v4
+        with:
+          repository: braedonsaunders/ether
+          ref: ${{ env.BETA_ETHER_REF }}
+          path: .ether-beta
       - uses: actions/setup-go@v5
         with:
           go-version-file: .ether/go.mod
@@ -51,7 +60,11 @@ jobs:
             echo "ETHER_LEGACY_BIN=$RUNNER_TEMP/bin/ether-legacy" >> "$GITHUB_ENV"
             echo "ETHER_LEGACY_MAX_MIN_ETHER=${LEGACY_ETHER_REF#v}" >> "$GITHUB_ENV"
           fi
-          rm -rf .ether .ether-legacy
+          if [ -d .ether-beta ]; then
+            (cd .ether-beta && CGO_ENABLED=0 go build -o "$RUNNER_TEMP/bin/ether-beta" ./cmd/ether)
+            echo "ETHER_BETA_BIN=$RUNNER_TEMP/bin/ether-beta" >> "$GITHUB_ENV"
+          fi
+          rm -rf .ether .ether-legacy .ether-beta
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Validate entries and copy
         run: ether-release-sign index -check -dir plugins -out index.json

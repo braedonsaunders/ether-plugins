@@ -22,13 +22,38 @@ REMOVED_SECTIONS_MESSAGES = {
 
 
 def parse_semver(raw):
-    if not raw:
-        return None
-    core = raw.strip().lstrip("v").split("-", 1)[0].split("+", 1)[0]
-    parts = core.split(".")
-    if len(parts) != 3 or not all(p.isdigit() for p in parts):
-        return None
-    return tuple(int(p) for p in parts)
+    match = re.fullmatch(
+        r"v?([0-9]+)\.([0-9]+)\.([0-9]+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
+        r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?",
+        raw.strip(),
+    )
+    if not match:
+        raise ValueError(f"invalid Ether version: {raw!r}")
+    major, minor, patch, prerelease = match.groups()
+    identifiers = tuple(
+        (0, int(part)) if part.isdigit() else (1, part)
+        for part in prerelease.split(".")
+    ) if prerelease else ()
+    return (int(major), int(minor), int(patch), prerelease is None, identifiers)
+
+
+def validation_kit(label, version_entry):
+    stable_bin = os.environ.get("ETHER_BIN", "ether")
+    stable_ref = os.environ.get("ETHER_REF", "").strip()
+    minimum = (version_entry.get("minEther") or "").strip()
+    if not minimum or not stable_ref or parse_semver(minimum) <= parse_semver(stable_ref):
+        return stable_bin, "stable"
+
+    beta_bin = os.environ.get("ETHER_BETA_BIN", "").strip()
+    beta_ref = os.environ.get("BETA_ETHER_REF", "").strip()
+    # A version tag describes itself. A rolling branch needs an explicit
+    # supported version until the release has a tag.
+    beta_version = os.environ.get("BETA_ETHER_VERSION", "").strip() or beta_ref
+    if not beta_bin:
+        raise ValueError(f"{label}: minEther {minimum} exceeds {stable_ref}; configure BETA_ETHER_REF")
+    if parse_semver(minimum) > parse_semver(beta_version):
+        raise ValueError(f"{label}: minEther {minimum} exceeds beta validator {beta_version}")
+    return beta_bin, "beta"
 
 
 def verify_catalogue_review(label, entry, version_entry, manifest):
@@ -62,7 +87,7 @@ def is_only_removed_sections_incompatibility(version_entry, manifest, legacy_max
     if legacy_max is None:
         return False
     raw_min = version_entry.get("minEther") or (manifest.get("ether") or {}).get("minVersion") or ""
-    min_ether = parse_semver(raw_min)
+    min_ether = parse_semver(raw_min) if raw_min else None
     if min_ether is None or min_ether > legacy_max:
         return False
     screens = ((manifest.get("ether") or {}).get("contributes") or {}).get("screens") or []
@@ -89,14 +114,15 @@ def is_only_removed_sections_incompatibility(version_entry, manifest, legacy_max
 
 
 def run_kit_check(label, plugin_dir, version_entry, manifest):
-    ether_bin = os.environ.get("ETHER_BIN", "ether")
+    ether_bin, kit = validation_kit(label, version_entry)
     legacy_bin = os.environ.get("ETHER_LEGACY_BIN", "").strip()
-    legacy_max = parse_semver(os.environ.get("ETHER_LEGACY_MAX_MIN_ETHER", "0.3.20"))
+    legacy_max = parse_semver(os.environ.get("ETHER_LEGACY_MAX_MIN_ETHER", "0.3.20")) if legacy_bin else None
     proc = subprocess.run([ether_bin, "plugin", "check", "--json", str(plugin_dir)], capture_output=True, text=True)
     if proc.returncode == 0:
-        print(f"Checked {label}", flush=True)
+        suffix = " (beta kit)" if kit == "beta" else ""
+        print(f"Checked {label}{suffix}", flush=True)
         return
-    if legacy_bin and is_only_removed_sections_incompatibility(version_entry, manifest, legacy_max, proc.stdout):
+    if kit == "stable" and legacy_bin and is_only_removed_sections_incompatibility(version_entry, manifest, legacy_max, proc.stdout):
         print(
             f"{label}: primary kit rejected removed screen sections; checking with legacy kit ({legacy_bin})",
             flush=True,

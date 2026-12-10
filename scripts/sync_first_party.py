@@ -37,7 +37,7 @@ def main():
         if rel["tag_name"] != "v" + version:
             print(f"{repo}: tag {rel['tag_name']} does not match {version}", file=sys.stderr)
             continue
-        mm = re.search(r"^minEther:\s*(\d+\.\d+\.\d+)\s*$", rel.get("body") or "", re.M)
+        mm = re.search(r"^minEther:\s*([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?)\s*$", rel.get("body") or "", re.M)
         if not mm:
             print(f"{repo}: release notes lack 'minEther: X.Y.Z'", file=sys.stderr)
             continue

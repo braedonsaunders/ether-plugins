@@ -37,6 +37,14 @@ versions:
 - Every non-revoked version downloads, is under 64 MiB, matches its `sha256`, and its manifest `id`/`version` match the entry.
 - `ether plugin check` (the conformance kit) passes on the unpacked package.
 
+Set each release's `minEther` to the earliest Ether version that supports its
+features, including the prerelease suffix where applicable.
+CI uses the stable kit at `ETHER_REF` for versions whose minimum is at or below
+that release. It uses the beta kit at `BETA_ETHER_REF` for higher minimums that
+the beta kit supports. When using a rolling branch such as `beta`, set
+`BETA_ETHER_VERSION` to the supported prerelease version. When switching to a
+version tag such as `v0.4.0-beta.1`, clear the override so CI uses the tag's version.
+
 ## What a reviewer checks
 
 - **Permissions are the minimum the plugin needs.** Network hosts are named, not wildcards, unless a wildcard is unavoidable. Viewer data needs a stated reason.
