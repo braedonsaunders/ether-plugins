@@ -23,6 +23,29 @@ permissions:
         - v3.sg.media-imdb.com
     sources: search
 versions:
+    - version: 0.4.1
+      url: https://github.com/braedonsaunders/ether-plugin-music/releases/download/v0.4.1/ether.music-0.4.1.etherpkg
+      sha256: aea6570c386beca73e2d19607ebbda233c6dce10d0b6eec278d671cfe8309171
+      releasedAt: "2026-12-08T02:39:11Z"
+      minEther: 0.3.33
+      permissions:
+        network:
+          - "api.deezer.com"
+          - "musicbrainz.org"
+          - "coverartarchive.org"
+          - "*.archive.org"
+          - "lrclib.net"
+          - "v3.sg.media-imdb.com"
+          - "www.qobuz.com"
+          - "play.qobuz.com"
+          - "streaming-qobuz-std.akamaized.net"
+        secrets:
+          - "qobuzEmail"
+          - "qobuzPassword"
+          - "qobuzToken"
+          - "qobuzApp"
+          - "qobuzSession"
+        sources: search
     - version: 0.3.2
       url: https://github.com/braedonsaunders/ether-plugin-music/releases/download/v0.3.2/ether.music-0.3.2.etherpkg
       sha256: 2415b9c025f2f8ec687ccacde518100aeda27ea9bb1399b3be96f46916167314
