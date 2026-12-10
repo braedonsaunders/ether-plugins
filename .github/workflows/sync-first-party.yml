@@ -23,6 +23,8 @@ jobs:
       ETHER_REF: ${{ vars.ETHER_REF || 'v0.3.21' }}
       LEGACY_ETHER_REF: ${{ vars.LEGACY_ETHER_REF || 'v0.3.20' }}
       GH_TOKEN: ${{ github.token }}
+      BETA_ETHER_REF: ${{ vars.BETA_ETHER_REF }}
+      BETA_ETHER_VERSION: ${{ vars.BETA_ETHER_VERSION }}
     steps:
       - uses: actions/checkout@v4
       - name: Find new releases
@@ -45,6 +47,13 @@ jobs:
           repository: braedonsaunders/ether
           ref: ${{ env.LEGACY_ETHER_REF }}
           path: .ether-legacy
+      - name: Fetch the beta Ether kit
+        if: steps.sync.outputs.changed != '' && env.BETA_ETHER_REF != ''
+        uses: actions/checkout@v4
+        with:
+          repository: braedonsaunders/ether
+          ref: ${{ env.BETA_ETHER_REF }}
+          path: .ether-beta
       - uses: actions/setup-go@v5
         if: steps.sync.outputs.changed != ''
         with:
@@ -61,7 +70,11 @@ jobs:
             export ETHER_LEGACY_MAX_MIN_ETHER="${LEGACY_ETHER_REF#v}"
           fi
           export PATH="$RUNNER_TEMP/bin:$PATH"
-          rm -rf .ether .ether-legacy
+          if [ -d .ether-beta ]; then
+            (cd .ether-beta && CGO_ENABLED=0 go build -o "$RUNNER_TEMP/bin/ether-beta" ./cmd/ether)
+            export ETHER_BETA_BIN="$RUNNER_TEMP/bin/ether-beta"
+          fi
+          rm -rf .ether .ether-legacy .ether-beta
           ether-release-sign index -check -dir plugins -out index.json
           python3 scripts/check_artifacts.py index.json
           rm -f index.json
