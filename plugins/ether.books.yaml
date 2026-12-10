@@ -31,6 +31,11 @@ permissions:
     secrets:
         - hardcover_token
 versions:
+    - version: 1.0.7
+      url: https://github.com/braedonsaunders/ether-plugin-books/releases/download/v1.0.7/ether.books-1.0.7.etherpkg
+      sha256: 858b32b402692ca365f7e0719cf2075bd805f7967c7f815fa6d4957a2f2444ab
+      releasedAt: "2026-12-10T17:54:09Z"
+      minEther: 0.3.18
     - version: 1.0.6
       url: https://github.com/braedonsaunders/ether-plugin-books/releases/download/v1.0.6/ether.books-1.0.6.etherpkg
       sha256: ef5cf4973655ccac961a318a23eca5f03ac12489b5bf69857362fe28534705db
