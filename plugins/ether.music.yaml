@@ -1,7 +1,7 @@
 id: ether.music
 name: Music
-summary: "Curated music, albums, and video concerts across your sources."
-description: Curated music discovery, live catalogue search across artists, albums, tracks and video concerts, and playback through your Ether indexers and debrid sources.
+summary: "Music and concerts from Qobuz and your other sources."
+description: Discover music and concerts. Play from Qobuz, your indexers, or debrid services. Listen in Subsonic apps.
 kind: content
 category: sources
 icon: https://braedonsaunders.github.io/ether-plugins/icons/ether.music.svg
