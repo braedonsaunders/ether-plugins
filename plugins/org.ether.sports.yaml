@@ -1,7 +1,7 @@
 id: org.ether.sports
 name: Sports
-summary: "Live scores, standings and schedules from ESPN."
-description: Live scores, standings and schedules across 17 leagues from ESPN.
+summary: "Live scores, standings, schedules and boxing cards."
+description: Live scores, standings and schedules across 17 leagues from ESPN, plus boxing cards and world-title results.
 kind: extension
 category: live_tv
 icon: https://braedonsaunders.github.io/ether-plugins/icons/org.ether.sports.svg
@@ -16,6 +16,9 @@ permissions:
         - site.api.espn.com
         - site.web.api.espn.com
         - a.espncdn.com
+        - www.espn.com
+        - www.sync2cal.com
+        - openboxing.org
 versions:
     - version: 2.0.6
       url: https://github.com/braedonsaunders/ether-plugin-sports/releases/download/v2.0.6/org.ether.sports-2.0.6.etherpkg
