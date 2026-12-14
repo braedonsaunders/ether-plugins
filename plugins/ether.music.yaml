@@ -24,14 +24,66 @@ permissions:
         - www.qobuz.com
         - play.qobuz.com
         - streaming-qobuz-std.akamaized.net
+        - scene-ftp.com
     secrets:
         - qobuzEmail
         - qobuzPassword
         - qobuzToken
         - qobuzApp
         - qobuzSession
+        - webdavPassword
     sources: search
 versions:
+    - version: 0.4.8
+      url: https://github.com/braedonsaunders/ether-plugin-music/releases/download/v0.4.8/ether.music-0.4.8.etherpkg
+      sha256: fb6923810d8969b89628377ce5071e2834bf034343d27af73136545efdee614d
+      releasedAt: "2026-12-14T03:04:47Z"
+      minEther: 0.4.0-beta.1
+      permissions:
+        network:
+          - api.deezer.com
+          - musicbrainz.org
+          - coverartarchive.org
+          - '*.archive.org'
+          - lrclib.net
+          - v3.sg.media-imdb.com
+          - www.qobuz.com
+          - play.qobuz.com
+          - streaming-qobuz-std.akamaized.net
+          - scene-ftp.com
+        secrets:
+          - qobuzEmail
+          - qobuzPassword
+          - qobuzToken
+          - qobuzApp
+          - qobuzSession
+          - webdavPassword
+        sources: search
+    - version: 0.4.7
+      url: https://github.com/braedonsaunders/ether-plugin-music/releases/download/v0.4.7/ether.music-0.4.7.etherpkg
+      sha256: f66bb68aa5894aee6fc7099f5039ec16437384a004bebfeb8d30917fd38941ae
+      releasedAt: "2026-12-12T07:09:41Z"
+      minEther: 0.4.0-beta.1
+      permissions:
+        network:
+          - api.deezer.com
+          - musicbrainz.org
+          - coverartarchive.org
+          - '*.archive.org'
+          - lrclib.net
+          - v3.sg.media-imdb.com
+          - www.qobuz.com
+          - play.qobuz.com
+          - streaming-qobuz-std.akamaized.net
+          - scene-ftp.com
+        secrets:
+          - qobuzEmail
+          - qobuzPassword
+          - qobuzToken
+          - qobuzApp
+          - qobuzSession
+          - webdavPassword
+        sources: search
     - version: 0.4.5
       url: https://github.com/braedonsaunders/ether-plugin-music/releases/download/v0.4.5/ether.music-0.4.5.etherpkg
       sha256: 936b588bf8e98045902eef896e46bd3980420b300b232bb2f55e0235dec5abb0
