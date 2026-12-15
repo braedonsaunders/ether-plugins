@@ -23,3 +23,8 @@ versions:
     sha256: 4da2ff5a50bf608d07e2bcec29cfb8296c26ae3fa35d495e1304cb68bbb9f76c
     releasedAt: "2026-11-23T00:00:00Z"
     minEther: 0.3.18
+  - version: 0.3.0
+    url: https://github.com/EsmailELBoBDev2/ether-community-plugins/releases/download/community.sports-replays-v0.3.0/community.sports-replays-0.3.0.etherpkg
+    sha256: 82233232cf2d123f8e7cba87a4dca9d29d9bfead214a7e1a2b548f44900e3461
+    releasedAt: "2026-12-15T09:24:10Z"
+    minEther: 0.3.18
