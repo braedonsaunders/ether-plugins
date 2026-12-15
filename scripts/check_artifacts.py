@@ -3,13 +3,13 @@
 import hashlib
 import json
 import os
-from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
 import tempfile
 import urllib.request
 import zipfile
+from pathlib import Path, PurePosixPath
 
 MAX_PACKAGE = 64 * 1024 * 1024
 MAX_UNPACKED = 128 * 1024 * 1024
@@ -56,26 +56,126 @@ def validation_kit(label, version_entry):
     return beta_bin, "beta"
 
 
-def verify_catalogue_review(label, entry, version_entry, manifest):
-    """Ensure the package manifest does not request kind, capabilities, or
-    network hosts beyond the reviewed catalogue entry."""
+# Keep these levels aligned with Ether's catalogueReviewDiff and PermissionDiff.
+# Catalogue reviews use the package's own contributions and runtime settings;
+# capabilities are reviewed on the entry and permissions may be version-specific.
+PERMISSION_LEVELS = {
+    "catalog": ("read",),
+    "collections": ("write",),
+    "folders": ("read",),
+    "media": ("probe",),
+    "storage": ("durable",),
+    "ai": ("complete", "complete+search"),
+    "viewers.identity": ("granted_viewers", "all"),
+    "viewers.watch_history": ("own_items", "granted_viewers", "all"),
+    "viewers.write_watch_state": ("granted_viewers",),
+}
+SOURCE_LEVELS = {"search": 1, "search+check": 1, "acquire": 2, "acquire+check": 2}
+
+
+def reviewed_permissions(entry, version):
+    override = version.get("permissions")
+    return override if override is not None else entry.get("permissions") or {}
+
+
+def permission_value(permissions, field):
+    if field.startswith("viewers."):
+        return (permissions.get("viewers") or {}).get(field.split(".")[1])
+    value = permissions.get(field)
+    if field == "storage" and isinstance(value, dict):
+        return "durable" if value.get("durable") else None
+    return value
+
+
+def permission_additions(reviewed, requested):
+    added = []
+    for field in ("network", "secrets"):
+        missing = set(requested.get(field) or []) - set(reviewed.get(field) or [])
+        added.extend(f"permissions.{field}: {value}" for value in sorted(missing))
+
+    for field, levels in PERMISSION_LEVELS.items():
+        ranks = {level: rank for rank, level in enumerate(levels, 1)}
+        before = permission_value(reviewed, field)
+        after = permission_value(requested, field)
+        if ranks.get(after, 0) > ranks.get(before, 0):
+            added.append(f"permissions.{field}: {after}")
+
+    check_levels = {"search+check", "acquire+check"}
+    before = reviewed.get("sources")
+    after = requested.get("sources")
+    if SOURCE_LEVELS.get(after, 0) > SOURCE_LEVELS.get(before, 0):
+        added.append(f"permissions.sources: {after.split('+')[0]}")
+    if after in check_levels and before not in check_levels:
+        added.append("permissions.sources: background Usenet checks")
+    return added
+
+
+def read_manifest(data):
+    def unique_fields(pairs):
+        fields = {}
+        for key, value in pairs:
+            if key in fields:
+                raise ValueError(f"duplicate manifest field: {key}")
+            fields[key] = value
+        return fields
+
+    return json.loads(data, object_pairs_hook=unique_fields)
+
+
+def verify_catalogue_identity(label, entry, version, manifest):
+    # Go accepts case-insensitive JSON field names. Require canonical names
+    # here so the review sees the same permission fields as the installer.
+    for key in manifest:
+        if key.casefold() == "ether" and key != "ether":
+            raise ValueError(f"{label}: use the canonical manifest field ether")
+    if manifest.get("id") != entry["id"] or manifest.get("version") != version["version"]:
+        raise ValueError(f"{label}: package identity does not match index")
     ether = manifest.get("ether") or {}
-    if ether.get("kind") != entry.get("kind"):
+    review_keys = {"kind", "permissions", "capabilities"}
+    for key in ether:
+        if key.casefold() in review_keys and key not in review_keys:
+            raise ValueError(f"{label}: use the canonical manifest field ether.{key.casefold()}")
+    kind = ether.get("kind")
+    if kind != entry.get("kind"):
         raise ValueError(
-            f"{label}: manifest kind {ether.get('kind')!r} does not match catalogue entry kind {entry.get('kind')!r}"
+            f"{label}: manifest kind {kind!r} does not match catalogue entry kind {entry.get('kind')!r}"
         )
-    reviewed_caps = set(entry.get("capabilities") or [])
-    manifest_caps = set(ether.get("capabilities") or [])
-    unreviewed_caps = sorted(manifest_caps - reviewed_caps)
-    if unreviewed_caps:
-        raise ValueError(f"{label}: manifest requests unreviewed capabilities: {', '.join(unreviewed_caps)}")
-    reviewed_perms = version_entry.get("permissions") or entry.get("permissions") or {}
-    reviewed_net = set(reviewed_perms.get("network") or [])
-    manifest_perms = ether.get("permissions") or {}
-    manifest_net = set(manifest_perms.get("network") or [])
-    unreviewed_net = sorted(manifest_net - reviewed_net)
-    if unreviewed_net:
-        raise ValueError(f"{label}: manifest requests unreviewed network hosts: {', '.join(unreviewed_net)}")
+    permissions = ether.get("permissions") or {}
+    fields = {"network", "secrets", "sources"} | {path.split(".")[0] for path in PERMISSION_LEVELS}
+    viewers = {path.split(".")[1] for path in PERMISSION_LEVELS if path.startswith("viewers.")}
+    unknown = set(permissions) - fields
+    unknown.update(f"viewers.{key}" for key in set(permissions.get("viewers") or {}) - viewers)
+    storage = permissions.get("storage")
+    if isinstance(storage, dict):
+        unknown.update(f"storage.{key}" for key in storage.keys() - {"durable"})
+    if unknown:
+        raise ValueError(f"{label}: unsupported manifest permission fields: {', '.join(sorted(unknown))}")
+    for field, levels in {**PERMISSION_LEVELS, "sources": tuple(SOURCE_LEVELS)}.items():
+        value = permission_value(permissions, field)
+        if value not in (None, "", "none", *levels):
+            raise ValueError(f"{label}: unsupported manifest permission level permissions.{field}: {value!r}")
+
+
+def missing_capabilities(entry, ether):
+    return sorted(set(ether.get("capabilities") or []) - set(entry.get("capabilities") or []))
+
+
+def verify_catalogue_review(label, entry, version, manifest):
+    verify_catalogue_identity(label, entry, version, manifest)
+    ether = manifest["ether"]
+    added = [f"capabilities: {cap}" for cap in missing_capabilities(entry, ether)]
+    added.extend(permission_additions(reviewed_permissions(entry, version), ether.get("permissions") or {}))
+    if added:
+        raise ValueError(f"{label}: manifest requests permissions beyond the catalogue review: {'; '.join(added)}")
+
+
+def download_package(url, label):
+    request = urllib.request.Request(url, headers={"User-Agent": "Ether catalogue CI"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        data = response.read(MAX_PACKAGE + 1)
+    if len(data) > MAX_PACKAGE:
+        raise ValueError(f"{label}: package exceeds size limit")
+    return data
 
 
 def is_only_removed_sections_incompatibility(version_entry, manifest, legacy_max, json_stdout):
@@ -141,11 +241,7 @@ def check(index_path):
             continue
         for version in entry["versions"]:
             label = f'{entry["id"]} {version["version"]}'
-            request = urllib.request.Request(version["url"], headers={"User-Agent": "Ether catalogue CI"})
-            with urllib.request.urlopen(request, timeout=60) as response:
-                data = response.read(MAX_PACKAGE + 1)
-            if len(data) > MAX_PACKAGE:
-                raise ValueError(f"{label}: package exceeds size limit")
+            data = download_package(version["url"], label)
             if hashlib.sha256(data).hexdigest() != version["sha256"].lower():
                 raise ValueError(f"{label}: package digest mismatch")
             with tempfile.TemporaryDirectory(prefix="ether-catalogue-") as directory:
@@ -167,9 +263,7 @@ def check(index_path):
                         if total > MAX_UNPACKED:
                             raise ValueError(f"{label}: unpacked package exceeds size limit")
                     archive.extractall(plugin_dir)
-                manifest = json.loads((plugin_dir / "manifest.json").read_text(encoding="utf-8"))
-                if manifest.get("id") != entry["id"] or manifest.get("version") != version["version"]:
-                    raise ValueError(f"{label}: package identity does not match index")
+                manifest = read_manifest((plugin_dir / "manifest.json").read_bytes())
                 verify_catalogue_review(label, entry, version, manifest)
                 run_kit_check(label, plugin_dir, version, manifest)
 

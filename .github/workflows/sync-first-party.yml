@@ -27,10 +27,15 @@ jobs:
       BETA_ETHER_VERSION: ${{ vars.BETA_ETHER_VERSION }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the catalogue YAML parser
+        run: python3 -m pip install ruamel.yaml==0.18.16
       - name: Find new releases
         id: sync
         run: |
-          changed=$(python3 scripts/sync_first_party.py)
+          changed=$(python3 scripts/sync_first_party.py --pr-body "$RUNNER_TEMP/sync-pr.md")
           echo "$changed"
           { echo 'changed<<EOF'; echo "$changed"; echo EOF; } >> "$GITHUB_OUTPUT"
       - name: Fetch the pinned Ether tools
@@ -80,12 +85,14 @@ jobs:
           rm -f index.json
       - name: Open the pull request
         if: steps.sync.outputs.changed != ''
+        env:
+          CHANGED_RELEASES: ${{ steps.sync.outputs.changed }}
         run: |
           branch="sync/first-party-$(date -u +%Y%m%d%H%M)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add plugins
-          git commit -m "Add first-party plugin releases" -m "${{ steps.sync.outputs.changed }}"
+          git commit -m "Add first-party plugin releases" -m "$CHANGED_RELEASES"
           git push origin "$branch"
-          gh pr create --title "First-party plugin releases: $(echo "${{ steps.sync.outputs.changed }}" | paste -sd ', ')" --body "Added automatically from the plugin repositories' GitHub releases. The SHA-256 is of the release asset, and the catalogue checks passed in the sync run. Merge to publish." --base main --head "$branch"
+          gh pr create --title "First-party plugin releases: $(printf '%s\n' "$CHANGED_RELEASES" | paste -sd ', ')" --body-file "$RUNNER_TEMP/sync-pr.md" --base main --head "$branch"

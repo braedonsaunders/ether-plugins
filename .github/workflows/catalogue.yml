@@ -68,7 +68,7 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Validate entries and copy
         run: ether-release-sign index -check -dir plugins -out index.json
-      - name: Check every published package
+      - name: Check reviewed permissions and conformance for every published package
         run: python3 scripts/check_artifacts.py index.json
       - name: Sign and verify the index
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
