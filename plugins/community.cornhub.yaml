@@ -1,0 +1,22 @@
+id: community.cornhub
+name: "CornHub"
+summary: "An April Fools' Day library of corn videos from cornhub.website, shown and played only on April 1."
+description: "Adds a CornHub library with the corn videos of cornhub.website, a safe-for-work parody site: titles, uploaders, thumbnails, upload dates, views and likes, streamed straight from the site's video host in up to 4K. The library declares library.when, so Ether shows it only on April 1 (server local time) and keeps it synced the rest of the year. An Ether without library.when lists it all year and plays it only on April 1."
+kind: content
+icon: https://braedonsaunders.github.io/ether-plugins/icons/community.cornhub.svg
+repo: https://github.com/EsmailELBoBDev2/ether-community-plugins/tree/main/cornhub
+author: Ether community
+license: MIT
+capabilities:
+  - catalog_provider
+  - kind_resolver
+permissions:
+  network:
+    - "cornhub.website"
+    - "cornhub.objectdepot.net"
+versions:
+  - version: 0.1.0
+    url: https://github.com/EsmailELBoBDev2/ether-community-plugins/releases/download/community.cornhub-v0.1.0/community.cornhub-0.1.0.etherpkg
+    sha256: 9eafe7f69d9937fc8dc636a25f52a911ace747b588b80cb3dc7eb825712dfd35
+    releasedAt: "2026-12-07T22:13:28Z"
+    minEther: 0.3.32
