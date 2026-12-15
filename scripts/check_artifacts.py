@@ -110,46 +110,82 @@ def permission_additions(reviewed, requested):
     return added
 
 
-def read_manifest(data):
+def read_manifest(data, label=""):
+    prefix = f"{label}: " if label else ""
+
     def unique_fields(pairs):
         fields = {}
         for key, value in pairs:
             if key in fields:
-                raise ValueError(f"duplicate manifest field: {key}")
+                raise ValueError(f"{prefix}duplicate manifest field: {key}")
             fields[key] = value
         return fields
 
-    return json.loads(data, object_pairs_hook=unique_fields)
+    try:
+        manifest = json.loads(data, object_pairs_hook=unique_fields)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{prefix}invalid manifest.json: {exc.msg}") from exc
+    if not isinstance(manifest, dict):
+        raise ValueError(f"{prefix}manifest.json must be a JSON object")
+    return manifest
+
+
+def _check_string_list(label, field, value):
+    if value is None:
+        return
+    if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        raise ValueError(f"{label}: manifest field {field} must be a list of strings")
 
 
 def verify_catalogue_identity(label, entry, version, manifest):
     # Go accepts case-insensitive JSON field names. Require canonical names
     # here so the review sees the same permission fields as the installer.
+    if not isinstance(manifest, dict):
+        raise ValueError(f"{label}: manifest.json must be a JSON object")
+    top_keys = {"id", "version", "ether"}
     for key in manifest:
-        if key.casefold() == "ether" and key != "ether":
-            raise ValueError(f"{label}: use the canonical manifest field ether")
+        if key.casefold() in top_keys and key not in top_keys:
+            raise ValueError(f"{label}: use the canonical manifest field {key.casefold()}")
     if manifest.get("id") != entry["id"] or manifest.get("version") != version["version"]:
         raise ValueError(f"{label}: package identity does not match index")
-    ether = manifest.get("ether") or {}
-    review_keys = {"kind", "permissions", "capabilities"}
+    ether = manifest.get("ether")
+    if ether is None:
+        ether = {}
+    elif not isinstance(ether, dict):
+        raise ValueError(f"{label}: manifest field ether must be an object")
+    review_keys = {"kind", "permissions", "capabilities", "stremio"}
     for key in ether:
         if key.casefold() in review_keys and key not in review_keys:
             raise ValueError(f"{label}: use the canonical manifest field ether.{key.casefold()}")
+    if ether.get("stremio"):
+        raise ValueError(f"{label}: ether.stremio manifests are not supported by catalogue permission review")
     kind = ether.get("kind")
     if kind != entry.get("kind"):
         raise ValueError(
             f"{label}: manifest kind {kind!r} does not match catalogue entry kind {entry.get('kind')!r}"
         )
-    permissions = ether.get("permissions") or {}
+    _check_string_list(label, "ether.capabilities", ether.get("capabilities"))
+    permissions = ether.get("permissions")
+    if permissions is None:
+        permissions = {}
+    elif not isinstance(permissions, dict):
+        raise ValueError(f"{label}: manifest field ether.permissions must be an object")
     fields = {"network", "secrets", "sources"} | {path.split(".")[0] for path in PERMISSION_LEVELS}
-    viewers = {path.split(".")[1] for path in PERMISSION_LEVELS if path.startswith("viewers.")}
+    viewers_fields = {path.split(".")[1] for path in PERMISSION_LEVELS if path.startswith("viewers.")}
     unknown = set(permissions) - fields
-    unknown.update(f"viewers.{key}" for key in set(permissions.get("viewers") or {}) - viewers)
+    viewers = permissions.get("viewers")
+    if viewers is not None and not isinstance(viewers, dict):
+        raise ValueError(f"{label}: manifest field ether.permissions.viewers must be an object")
+    unknown.update(f"viewers.{key}" for key in set(viewers or {}) - viewers_fields)
     storage = permissions.get("storage")
     if isinstance(storage, dict):
-        unknown.update(f"storage.{key}" for key in storage.keys() - {"durable"})
+        unknown.update(f"storage.{key}" for key in storage.keys() - {"durable", "kv"})
+        if "durable" in storage and not isinstance(storage["durable"], bool):
+            raise ValueError(f"{label}: manifest field ether.permissions.storage.durable must be a boolean")
     if unknown:
         raise ValueError(f"{label}: unsupported manifest permission fields: {', '.join(sorted(unknown))}")
+    _check_string_list(label, "ether.permissions.network", permissions.get("network"))
+    _check_string_list(label, "ether.permissions.secrets", permissions.get("secrets"))
     for field, levels in {**PERMISSION_LEVELS, "sources": tuple(SOURCE_LEVELS)}.items():
         value = permission_value(permissions, field)
         if value not in (None, "", "none", *levels):
@@ -263,7 +299,7 @@ def check(index_path):
                         if total > MAX_UNPACKED:
                             raise ValueError(f"{label}: unpacked package exceeds size limit")
                     archive.extractall(plugin_dir)
-                manifest = read_manifest((plugin_dir / "manifest.json").read_bytes())
+                manifest = read_manifest((plugin_dir / "manifest.json").read_bytes(), label)
                 verify_catalogue_review(label, entry, version, manifest)
                 run_kit_check(label, plugin_dir, version, manifest)
 

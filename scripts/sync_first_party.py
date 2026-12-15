@@ -43,6 +43,7 @@ def main():
     yaml = YAML()
     yaml.indent(mapping=4, sequence=6, offset=4)
     yaml.preserve_quotes = True
+    yaml.width = 4096
     changed = []
     new_permissions = []
     repos = (ROOT / "first-party.txt").read_text().splitlines()
@@ -89,10 +90,17 @@ def main():
         url = asset["browser_download_url"]
         data = download_package(url, label)
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            info = archive.getinfo("manifest.json")
+            try:
+                info = archive.getinfo("manifest.json")
+            except KeyError as exc:
+                raise ValueError(f"{label}: package has no manifest.json") from exc
             if info.file_size > MAX_UNPACKED:
                 raise ValueError(f"{label}: manifest exceeds size limit")
-            manifest = read_manifest(archive.read(info))
+            with archive.open(info) as stream:
+                raw_manifest = stream.read(MAX_UNPACKED + 1)
+            if len(raw_manifest) > MAX_UNPACKED:
+                raise ValueError(f"{label}: manifest exceeds size limit")
+            manifest = read_manifest(raw_manifest, label)
 
         release = {
             "version": version,
@@ -124,7 +132,9 @@ def main():
         if requested != reviewed_permissions(entry, release):
             release["permissions"] = requested
         if capabilities:
-            entry.setdefault("capabilities", []).extend(capabilities)
+            if entry.get("capabilities") is None:
+                entry["capabilities"] = []
+            entry["capabilities"].extend(capabilities)
         entry["versions"].insert(0, release)
         yaml.dump(entry, path)
         changed.append(label)
