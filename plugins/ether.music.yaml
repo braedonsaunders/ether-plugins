@@ -35,6 +35,11 @@ permissions:
         - webdavSearchSession
     sources: search
 versions:
+    - version: 0.4.12
+      url: https://github.com/braedonsaunders/ether-plugin-music/releases/download/v0.4.12/ether.music-0.4.12.etherpkg
+      sha256: 7748e878458119f59527d2c5a278324db751daa32d7f372488af1cce7cdcf91a
+      releasedAt: '2026-12-15T04:21:09Z'
+      minEther: 0.4.0-beta.1
     - version: 0.4.11
       url: https://github.com/braedonsaunders/ether-plugin-music/releases/download/v0.4.11/ether.music-0.4.11.etherpkg
       sha256: 4c2d952e51f623b1a94537c88c2ebc30284df43cac2d72d516a7ad7d04d05e50
