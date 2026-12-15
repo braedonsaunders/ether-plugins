@@ -1,18 +1,32 @@
 id: community.october.halloween
-name: "October After Dark"
-summary: "Halloween favourites, visible on Home and in viewer collections only in October."
-description: "A Halloween collection and Home shelf that returns every October."
+name: "Seasonal Themes"
+summary: "Decorations, greetings and seasonal collections for holidays and birthdays."
+description: "Decorates the console, the viewer portal and Jellyfin Web for 23 holidays and for birthdays, greets viewers once a day, and keeps seasonal movie and TV collections that apps show only while each occasion lasts. Replaces October After Dark."
 kind: extension
 category: lists
-repo: https://github.com/braedonsaunders/ether/tree/main/sdk/examples/october-after-dark
-author: Ether
-license: GPL-3.0-only
+repo: https://github.com/EsmailELBoBDev2/ether-community-plugins/tree/main/seasonal-themes
+author: EsmailELBoBDev2
+license: MIT
 capabilities:
-  - list_source
   - ui
 permissions:
   collections: write
 versions:
+  - version: 2.0.4
+    url: https://github.com/EsmailELBoBDev2/ether-community-plugins/releases/download/community.october.halloween-v2.0.4/community.october.halloween-2.0.4.etherpkg
+    sha256: 6d5dea285059e262d125f5ce7d33ea21ba10ae70f68c383a465c4987fea108a2
+    releasedAt: "2026-12-07T18:45:27Z"
+    minEther: 0.3.32
+  - version: 2.0.3
+    url: https://github.com/EsmailELBoBDev2/ether-community-plugins/releases/download/community.october.halloween-v2.0.3/community.october.halloween-2.0.3.etherpkg
+    sha256: fd22349a8fa6bea11fe11a67ebc01e1e7778c96fe02f3963e0c5c9304ca6daec
+    releasedAt: "2026-12-07T07:34:39Z"
+    minEther: 0.3.32
+  - version: 2.0.2
+    url: https://github.com/EsmailELBoBDev2/ether-community-plugins/releases/download/community.october.halloween-v2.0.2/community.october.halloween-2.0.2.etherpkg
+    sha256: 4b4b9e2f5739744082205881b773e11a4c037271dbac30c14c035ac22bd11cd6
+    releasedAt: "2026-12-07T04:25:08Z"
+    minEther: 0.3.32
   - version: 1.0.1
     url: https://github.com/braedonsaunders/ether-plugins/releases/download/community.october.halloween-v1.0.1/community.october.halloween-1.0.1.etherpkg
     sha256: 5efbfebbffaee0d0c1f8df6361fdf55b4f59a692159bf0019fca16460a860d80
