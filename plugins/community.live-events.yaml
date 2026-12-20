@@ -21,8 +21,8 @@ permissions:
     - "xtreamPassword"
     - "backupXtreamPassword"
 versions:
-  - version: 0.10.3
-    url: https://github.com/drondeseries/ether-live-events/releases/download/v0.10.3/community.live-events-0.10.3.etherpkg
-    sha256: 7301354904b28b8816a633f472b5062450891d50a8a5cff24862ba3711047dda
-    releasedAt: "2026-12-20T14:36:43Z"
+  - version: 0.10.4
+    url: https://github.com/drondeseries/ether-live-events/releases/download/v0.10.4/community.live-events-0.10.4.etherpkg
+    sha256: 3dc82f7299d63bcb05af1fde11820e76e2427161800f8a1a9fb26ad00b358aa2
+    releasedAt: "2026-12-20T15:06:19Z"
     minEther: 0.3.21
