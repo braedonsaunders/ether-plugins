@@ -1,0 +1,28 @@
+id: community.live-events
+name: "Sports & Live Events"
+summary: "Live sports and PPV events with multi-source failover and custom categories."
+description: "Unified live sports and PPV event channels from your own M3U playlists or Xtream accounts, with multi-source failover, user-chosen categories, and optional ESPN/Tickarr guide enrichment."
+kind: livetv_source
+category: live_tv
+repo: https://github.com/drondeseries/ether-live-events
+author: drondeseries
+license: MIT
+capabilities:
+  - livetv_channels
+  - live_events
+  - ui
+permissions:
+  network:
+    - "operator"
+    - "site.api.espn.com"
+    - "a.espncdn.com"
+    - "api.tickarr.com"
+  secrets:
+    - "xtreamPassword"
+    - "backupXtreamPassword"
+versions:
+  - version: 0.10.3
+    url: https://github.com/drondeseries/ether-live-events/releases/download/v0.10.3/community.live-events-0.10.3.etherpkg
+    sha256: 7301354904b28b8816a633f472b5062450891d50a8a5cff24862ba3711047dda
+    releasedAt: "2026-12-20T14:36:43Z"
+    minEther: 0.3.21
