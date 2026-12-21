@@ -19,12 +19,12 @@ jobs:
     env:
       # Pinned Ether release that provides `ether plugin check` and
       # `ether-release-sign index`. Override with the ETHER_REF variable.
-      ETHER_REF: ${{ vars.ETHER_REF || 'v0.3.21' }}
+      ETHER_REF: ${{ vars.ETHER_REF || 'v0.4.1' }}
       # Optional fallback Ether release for legacy plugin versions predating
       # a hard cut (e.g. Sports 1.0.x sections before 0.3.21).
       LEGACY_ETHER_REF: ${{ vars.LEGACY_ETHER_REF || 'v0.3.20' }}
-      BETA_ETHER_REF: ${{ vars.BETA_ETHER_REF }}
-      BETA_ETHER_VERSION: ${{ vars.BETA_ETHER_VERSION }}
+      BETA_ETHER_REF: ${{ vars.BETA_ETHER_REF || 'beta' }}
+      BETA_ETHER_VERSION: ${{ vars.BETA_ETHER_VERSION || '0.4.2-beta.8' }}
     steps:
       - uses: actions/checkout@v4
       - name: Fetch the pinned Ether tools
