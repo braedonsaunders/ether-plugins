@@ -24,7 +24,7 @@ jobs:
       # a hard cut (e.g. Sports 1.0.x sections before 0.3.21).
       LEGACY_ETHER_REF: ${{ vars.LEGACY_ETHER_REF || 'v0.3.20' }}
       BETA_ETHER_REF: ${{ vars.BETA_ETHER_REF || 'beta' }}
-      BETA_ETHER_VERSION: ${{ vars.BETA_ETHER_VERSION || '0.4.2-beta.2' }}
+      BETA_ETHER_VERSION: ${{ vars.BETA_ETHER_VERSION || '0.4.2-beta.8' }}
     steps:
       - uses: actions/checkout@v4
       - name: Fetch the pinned Ether tools

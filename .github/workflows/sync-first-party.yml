@@ -24,7 +24,7 @@ jobs:
       LEGACY_ETHER_REF: ${{ vars.LEGACY_ETHER_REF || 'v0.3.20' }}
       GH_TOKEN: ${{ github.token }}
       BETA_ETHER_REF: ${{ vars.BETA_ETHER_REF || 'beta' }}
-      BETA_ETHER_VERSION: ${{ vars.BETA_ETHER_VERSION || '0.4.2-beta.2' }}
+      BETA_ETHER_VERSION: ${{ vars.BETA_ETHER_VERSION || '0.4.2-beta.8' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
