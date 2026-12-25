@@ -1,0 +1,30 @@
+id: community.theporndb.adult
+name: "ThePornDB"
+summary: "An Adult library from ThePornDB scenes, movies and JAV, with optional hentai from AniList and a Live Cams tab."
+description: "Adds an Adult library from ThePornDB: scenes, movies and JAV, newest first, with studio, performer and tag shelves. Search finds a performer, studio, director, scene or JAV code by name, id or ThePornDB link. Hentai from AniList can be turned on, and a Live Cams tab lists public rooms. Titles play through the owner's own indexers, Usenet and debrid providers, matched strictly by product code or studio and release date. Needs the owner's personal ThePornDB API token. It is marked adult, so Ether shows it only once the owner has switched on adult content; viewers who should not see the library can still be kept out with a content rating limit or Allowed libraries."
+kind: content
+adult: true
+repo: https://github.com/EsmailELBoBDev2/ether-community-plugins/tree/main/theporndb
+author: Ether community
+license: MIT
+capabilities:
+  - catalog_provider
+  - kind_resolver
+  - matcher
+  - ui
+permissions:
+  network:
+    - "api.theporndb.net"
+    - "chaturbate.com"
+    - "www.camsoda.com"
+    - "streaming-edge-front.livemediahost.com"
+    - "graphql.anilist.co"
+  sources: acquire
+  secrets:
+    - apiKey
+versions:
+  - version: 1.18.6
+    url: https://github.com/EsmailELBoBDev2/ether-community-plugins/releases/download/community.theporndb.adult-v1.18.6/community.theporndb.adult-1.18.6.etherpkg
+    sha256: 1b4133836f4ec1e2dddca80f0455c30d6ef7b351b8f024715ea82cb96681263a
+    releasedAt: "2026-12-24T17:46:52Z"
+    minEther: 0.3.29
