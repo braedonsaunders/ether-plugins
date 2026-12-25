@@ -16,6 +16,11 @@ permissions:
     catalog: read
     sources: search
 versions:
+    - version: 0.1.2
+      url: https://github.com/EsmailELBoBDev2/ether-community-plugins/releases/download/community.dbzrecut-v0.1.2/community.dbzrecut-0.1.2.etherpkg
+      sha256: 5e0d0228613dd99ab9b8e391cd6c72181aba12073aeead082978e2216d536cbe
+      releasedAt: "2026-12-25T21:25:58Z"
+      minEther: 0.4.1
     - version: 0.1.1
       url: https://github.com/EsmailELBoBDev2/ether-community-plugins/releases/download/community.dbzrecut-v0.1.1/community.dbzrecut-0.1.1.etherpkg
       sha256: b52a06ef2271967ab829548dc79310f82812aeb427f86b23ddbbb08b65c01a09
