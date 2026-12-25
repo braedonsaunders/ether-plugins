@@ -1,0 +1,25 @@
+# plugins/community.vivdigital.homeassistant.yaml
+id: community.vivdigital.homeassistant
+name: Home Assistant Bridge
+summary: "Run Home Assistant services, such as scenes and lights, when playback starts, pauses, resumes, stops or finishes."
+description: Run Home Assistant services when playback starts, pauses, resumes, stops or finishes. Dim the lights for movie night, bring them back at the credits, or send a notice when a new title arrives.
+kind: extension
+category: automation
+icon: https://braedonsaunders.github.io/ether-plugins/icons/community.vivdigital.homeassistant.svg
+repo: https://github.com/vivdigital/ether-plugin-home-assistant
+author: vivdigital
+license: MIT
+capabilities:
+    - events
+permissions:
+    network:
+        - operator
+    secrets:
+        - ha_token
+versions:
+    - version: 0.1.0
+      url: https://github.com/vivdigital/ether-plugin-home-assistant/releases/download/v0.1.0/community.vivdigital.homeassistant-0.1.0.etherpkg
+      sha256: 06ebab643530154ee3f3d10441e8f48d15d10a40098e0dfbfb51e103c1c51de6
+      releasedAt: "2026-12-25T15:34:35Z"
+      minEther: 0.3.35
+
