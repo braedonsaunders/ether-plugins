@@ -1,0 +1,62 @@
+# Seasonal Themes
+
+Holiday and birthday decorations for Ether, a short greeting once a day, and a movie and a TV collection for each occasion. Formerly "October After Dark" (same plugin id, `community.october.halloween`).
+
+Written by [EsmailELBoBDev2](https://github.com/EsmailELBoBDev2/ether-community-plugins/tree/main/seasonal-themes) (MIT). This copy is built and published by the Ether marketplace; it differs from 2.0.4 only in that it has no birthday that can't be switched off.
+
+## What it does
+
+- **Decorations.** On the day, the Ether console, the viewer portal (`/ether/me`) and Jellyfin Web get a light seasonal touch: string lights for Christmas, lanterns for Ramadan, diyas for Diwali, balloons for a birthday. They never cover a button, they hide while a video plays, and they stand still for people who ask their system for reduced motion.
+- **Greetings.** The first time someone opens Ether that day: "Happy Diwali!", "Eid Mubarak!". Silo shows it on its sign-in screen.
+- **Collections.** A movie collection per occasion, and a TV collection where TMDB tags shows for it, built from pinned TMDB keywords. Every app (Plex, Emby, Jellyfin, Vela, Silo) shows them in Collections only while the occasion lasts.
+- **Birthdays.** Ether's birthday (19 October, its first commit), this server's birthday (the day Ether was set up), and any people you add. A birthday beats every other occasion on its day, and can be shown to one viewer only.
+
+## Occasions
+
+| Group | Occasions |
+| --- | --- |
+| Seasons and fun days | New Year, Valentine's Day, St Patrick's Day, Carnival, Halloween, Thanksgiving (US and Canada) |
+| Christian holidays | Christmas, Easter, Orthodox Easter |
+| Jewish holidays | Hanukkah, Passover, Rosh Hashanah |
+| Islamic holidays | Ramadan, Eid al-Fitr, Eid al-Adha |
+| Asian festivals | Lunar New Year, Mid-Autumn Festival, Diwali, Holi, Vesak |
+| Around the world | Día de Muertos, Nowruz |
+
+Moving and lunar dates come from Ether's own calendar.
+
+## Settings
+
+- **General:** decoration style (Whisper, Touch, Celebrate), where decorations show, daily greetings, whether viewers may turn themes off for themselves, seasonal collections.
+- **Viewers choose too:** with "Let viewers turn themes off" on, each viewer can switch every theme, or single occasions, off on their Ether page (`/ether/me`). Jellyfin Web and Silo are shared by everyone, so they keep the server's choice.
+- **One group per category:** a switch for the whole group and a list to untick single occasions.
+- **Birthdays:** Ether's and the server's birthdays, and a list of people (name, MM-DD date, optionally one viewer).
+- **Change an occasion:** rename it, move its dates, or give it your own colour, greeting, collection keywords or CSS.
+- **Your own occasions:** a name and dates, then optionally a starting look, colour, greeting, keywords and CSS.
+
+### Writing CSS
+
+Ether draws one full-screen layer, `.ether-season`, that can never be clicked. Style its `::before` (usually the ornament) and `::after` (usually something that moves). `var(--season-top)` is the height of the page header, so hang things below it. Name keyframes `ether-season-…`.
+
+```css
+.ether-season::before {
+  content: "";
+  position: fixed;
+  top: var(--season-top, 0px);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #e3424f, #ffd54f, #3fb950);
+}
+```
+
+## Needs
+
+Ether 0.4.0 or later.
+
+## Building
+
+```bash
+deno run -A tools/schema.ts        # settings.schema.json and i18n/en.json from src/occasions.ts
+(cd .. && deno run -A npm:esbuild@0.24.0 seasonal-themes/src/plugin.ts --bundle --format=iife --global-name=__plugin --target=es2020 --outfile=seasonal-themes/dist/plugin.js)
+deno run -A tools/preview.ts preview.html touch   # every decoration on a mock page
+```

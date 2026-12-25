@@ -4,7 +4,7 @@ summary: "Decorations, greetings and seasonal collections for holidays and birth
 description: "Decorates the console, the viewer portal and Jellyfin Web for 23 holidays and for birthdays, greets viewers once a day, and keeps seasonal movie and TV collections that apps show only while each occasion lasts. Replaces October After Dark."
 kind: extension
 category: lists
-repo: https://github.com/EsmailELBoBDev2/ether-community-plugins/tree/main/seasonal-themes
+repo: https://github.com/braedonsaunders/ether-plugins/tree/main/seasonal-themes
 author: EsmailELBoBDev2
 license: MIT
 capabilities:
@@ -12,18 +12,8 @@ capabilities:
 permissions:
   collections: write
 versions:
-  - version: 2.0.4
-    url: https://github.com/EsmailELBoBDev2/ether-community-plugins/releases/download/community.october.halloween-v2.0.4/community.october.halloween-2.0.4.etherpkg
-    sha256: 6d5dea285059e262d125f5ce7d33ea21ba10ae70f68c383a465c4987fea108a2
-    releasedAt: "2026-12-07T18:45:27Z"
-    minEther: 0.4.0
-  - version: 2.0.3
-    url: https://github.com/EsmailELBoBDev2/ether-community-plugins/releases/download/community.october.halloween-v2.0.3/community.october.halloween-2.0.3.etherpkg
-    sha256: fd22349a8fa6bea11fe11a67ebc01e1e7778c96fe02f3963e0c5c9304ca6daec
-    releasedAt: "2026-12-07T07:34:39Z"
-    minEther: 0.4.0
-  - version: 2.0.2
-    url: https://github.com/EsmailELBoBDev2/ether-community-plugins/releases/download/community.october.halloween-v2.0.2/community.october.halloween-2.0.2.etherpkg
-    sha256: 4b4b9e2f5739744082205881b773e11a4c037271dbac30c14c035ac22bd11cd6
-    releasedAt: "2026-12-07T04:25:08Z"
+  - version: 2.0.5
+    url: https://github.com/braedonsaunders/ether-plugins/releases/download/community.october.halloween-v2.0.5/community.october.halloween-2.0.5.etherpkg
+    sha256: 2f14b2ce1bd337b0e0c6d850780ce3f92b7fdbc31a346b78c2bb1e9fc8d08607
+    releasedAt: "2026-12-25T21:56:00Z"
     minEther: 0.4.0
