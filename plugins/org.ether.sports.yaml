@@ -20,6 +20,11 @@ permissions:
         - www.sync2cal.com
         - openboxing.org
 versions:
+    - version: 2.2.0
+      url: https://github.com/braedonsaunders/ether-plugin-sports/releases/download/v2.2.0/org.ether.sports-2.2.0.etherpkg
+      sha256: 2d8c68b4323859eabae527b30fe054c9649ae2d2cf0c11ffc2f398bdde26843d
+      releasedAt: '2026-12-29T20:04:00Z'
+      minEther: 0.3.21
     - version: 2.1.0
       url: https://github.com/braedonsaunders/ether-plugin-sports/releases/download/v2.1.0/org.ether.sports-2.1.0.etherpkg
       sha256: be6946c682eb7268be9abb2311f4d91812553663c16b4e5183b607eaadc942ee
