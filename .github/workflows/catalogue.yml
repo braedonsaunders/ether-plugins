@@ -52,7 +52,9 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: .ether/go.mod
-          cache-dependency-path: .ether/go.sum
+          # No cache: runs that execute plugin code must not be able to leave
+          # one for the run that holds the catalogue signing key.
+          cache: false
       - name: Build the tools
         run: |
           mkdir -p "$RUNNER_TEMP/bin"

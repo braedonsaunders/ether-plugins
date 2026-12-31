@@ -13,6 +13,7 @@ import os
 import re
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 from sync_first_party import ROOT, add_release, catalogue_yaml, gh
@@ -75,7 +76,7 @@ def find():
             added = add(yaml, pid, repo, version, rel)
             if added:
                 found.append({"id": pid, "version": version, "sha256": added[0]})
-        except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
+        except (OSError, ValueError, KeyError, AttributeError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
             print(f"{repo}: {exc}", file=sys.stderr)
             failed = True
     print(json.dumps(found))
@@ -111,5 +112,5 @@ if __name__ == "__main__":
             find()
         else:
             apply(json.loads(os.environ["CANDIDATE"]), sys.argv[2])
-    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, KeyError, AttributeError, zipfile.BadZipFile, subprocess.CalledProcessError) as exc:
         sys.exit(f"Community sync failed: {exc}")
