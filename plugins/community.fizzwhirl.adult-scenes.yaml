@@ -1,0 +1,43 @@
+id: community.fizzwhirl.adult-scenes
+name: Adult Scenes
+adult: true
+summary: "Browse a catalogue of scenes in StashFlow, Kodi, Vela and VR players, and play them from your chosen sources."
+description: "A catalogue of adult scenes from StashDB, ThePornDB and JAVStash, played from your chosen sources and your own folders. You need your own key for at least one of the three sites. Scenes play through the indexers and the debrid or Usenet service you have set up in Ether; without those, only your own files play. Works with StashFlow, Kodi, Vela, DeoVR Classic and HereSphere. Adults only (18+)."
+kind: content
+category: sources
+icon: https://braedonsaunders.github.io/ether-plugins/icons/community.fizzwhirl.adult-scenes.svg
+repo: https://github.com/FizzWhirl/ether-adult-scenes-plugin
+author: FizzWhirl
+license: MIT
+capabilities:
+  - catalog_provider
+  - kind_resolver
+  - frontend_adapter
+  - ui
+  - events
+  - screens
+permissions:
+  network:
+    - stashdb.org
+    - api.theporndb.net
+    - cdn.theporndb.net
+    - thumb.theporndb.net
+    - theporndb.net
+    - javstash.org
+    - operator
+  sources: search+check
+  media: probe
+  folders: read
+  ai: complete+search
+  storage: durable
+  secrets:
+    - stashdbApiKey
+    - theporndbApiKey
+    - javstashApiKey
+    - vrPassword
+versions:
+  - version: 2.0.0
+    url: https://github.com/FizzWhirl/ether-adult-scenes-plugin/releases/download/v2.0.0/adult-scenes-2.0.0.etherpkg
+    sha256: 7f1019a7c88e84d171a21420744a7f8d7bda6c40a960459f4fc21577bad61863
+    releasedAt: "2026-12-31T02:07:41Z"
+    minEther: 0.4.2
