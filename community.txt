@@ -1,0 +1,5 @@
+# Community plugin repositories whose authors asked for release sync.
+# .github/workflows/sync-community.yml opens a pull request for each new
+# release; a maintainer still reads and merges it. The first entry of a plugin
+# is added by hand. One per line: owner/repo plugin-id
+FizzWhirl/ether-adult-scenes-plugin community.fizzwhirl.adult-scenes

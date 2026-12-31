@@ -1,0 +1,128 @@
+name: Sync community plugins
+
+# Adds new releases of the repos in community.txt to the catalogue, one pull
+# request each. The package is run only in `check`, which can write nothing and
+# has no secrets. `propose` can write, and runs no plugin code.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-community
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      releases: ${{ steps.find.outputs.releases }}
+    env:
+      ETHER_REF: ${{ vars.ETHER_REF || 'v0.4.2' }}
+      LEGACY_ETHER_REF: ${{ vars.LEGACY_ETHER_REF || 'v0.3.20' }}
+      BETA_ETHER_REF: ${{ vars.BETA_ETHER_REF || 'beta' }}
+      BETA_ETHER_VERSION: ${{ vars.BETA_ETHER_VERSION || '0.4.2-beta.8' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the catalogue YAML parser
+        run: python3 -m pip install ruamel.yaml==0.18.16
+      - name: Find new releases
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          releases=$(python3 scripts/sync_community.py find)
+          echo "releases=$releases" >> "$GITHUB_OUTPUT"
+      - name: Fetch the pinned Ether tools
+        if: steps.find.outputs.releases != '[]'
+        uses: actions/checkout@v4
+        with:
+          repository: braedonsaunders/ether
+          ref: ${{ env.ETHER_REF }}
+          path: .ether
+      - name: Fetch the legacy Ether kit
+        if: steps.find.outputs.releases != '[]' && env.LEGACY_ETHER_REF != '' && env.LEGACY_ETHER_REF != env.ETHER_REF
+        uses: actions/checkout@v4
+        with:
+          repository: braedonsaunders/ether
+          ref: ${{ env.LEGACY_ETHER_REF }}
+          path: .ether-legacy
+      - name: Fetch the beta Ether kit
+        if: steps.find.outputs.releases != '[]' && env.BETA_ETHER_REF != ''
+        uses: actions/checkout@v4
+        with:
+          repository: braedonsaunders/ether
+          ref: ${{ env.BETA_ETHER_REF }}
+          path: .ether-beta
+      - uses: actions/setup-go@v5
+        if: steps.find.outputs.releases != '[]'
+        with:
+          go-version-file: .ether/go.mod
+          # No cache: plugin code runs in this job, and a saved cache would
+          # reach the run that holds the catalogue signing key.
+          cache: false
+      - name: Check the updated catalogue
+        if: steps.find.outputs.releases != '[]'
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          (cd .ether && CGO_ENABLED=0 go build -o "$RUNNER_TEMP/bin/ether" ./cmd/ether && CGO_ENABLED=0 go build -o "$RUNNER_TEMP/bin/ether-release-sign" ./cmd/ether-release-sign)
+          if [ -d .ether-legacy ]; then
+            (cd .ether-legacy && CGO_ENABLED=0 go build -o "$RUNNER_TEMP/bin/ether-legacy" ./cmd/ether)
+            export ETHER_LEGACY_BIN="$RUNNER_TEMP/bin/ether-legacy"
+            export ETHER_LEGACY_MAX_MIN_ETHER="${LEGACY_ETHER_REF#v}"
+          fi
+          export PATH="$RUNNER_TEMP/bin:$PATH"
+          if [ -d .ether-beta ]; then
+            (cd .ether-beta && CGO_ENABLED=0 go build -o "$RUNNER_TEMP/bin/ether-beta" ./cmd/ether)
+            export ETHER_BETA_BIN="$RUNNER_TEMP/bin/ether-beta"
+          fi
+          rm -rf .ether .ether-legacy .ether-beta
+          ether-release-sign index -check -dir plugins -out index.json
+          python3 scripts/check_artifacts.py index.json
+          rm -f index.json
+
+  propose:
+    needs: check
+    if: needs.check.outputs.releases != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ${{ fromJSON(needs.check.outputs.releases) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the catalogue YAML parser
+        run: python3 -m pip install ruamel.yaml==0.18.16
+      - name: Open the pull request
+        env:
+          CANDIDATE: ${{ toJSON(matrix.release) }}
+          PLUGIN: ${{ matrix.release.id }}
+          VERSION: ${{ matrix.release.version }}
+        run: |
+          python3 scripts/sync_community.py apply "$RUNNER_TEMP/sync-pr.md"
+          branch="sync/community-$PLUGIN-$VERSION"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add plugins
+          git commit -m "Add $PLUGIN $VERSION"
+          git push --force origin "$branch"
+          gh pr create --title "Community plugin release: $PLUGIN $VERSION" --body-file "$RUNNER_TEMP/sync-pr.md" --base main --head "$branch"
