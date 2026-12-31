@@ -63,7 +63,9 @@ jobs:
         if: steps.sync.outputs.changed != ''
         with:
           go-version-file: .ether/go.mod
-          cache-dependency-path: .ether/go.sum
+          # No cache: runs that execute plugin code must not be able to leave
+          # one for the run that holds the catalogue signing key.
+          cache: false
       - name: Check the updated catalogue
         if: steps.sync.outputs.changed != ''
         run: |

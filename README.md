@@ -32,3 +32,7 @@ On every merge to `main`, CI compiles `plugins/*.yaml` into `index.json`, signs 
 ## First-party plugins
 
 Ether's own plugins (Music, Books and audiobooks, Sports) live in their own repositories, which are listed in `first-party.txt`. Tagging a release there builds the package. Every hour, `sync-first-party.yml` adds any new release here as a pull request that has already passed the catalogue checks. Merging it publishes the update.
+
+## Community release sync
+
+An author can ask for their releases to be added automatically: the repository goes into `community.txt`, after the plugin's first entry was added by hand. Each hour `sync-community.yml` checks new releases in a job without write access, then opens one pull request per release. A maintainer still reads and merges it.
