@@ -1,26 +1,36 @@
 id: community.live-events
 name: "Sports & Live Events"
-summary: "Live sports and PPV events with multi-source failover and custom categories."
-description: "Unified live sports and PPV event channels from your own M3U playlists or Xtream accounts, with multi-source failover, user-chosen categories, and optional ESPN/Tickarr guide enrichment."
+summary: "Live sports scores, standings, schedules, and failover IPTV event channels."
+description: "Switch Sports off first so you don't end up with two Sports screens. Unified Sports screen, live scores, standings, schedules, and failover IPTV event channels from your own M3U playlists or Xtream accounts across 18+ leagues."
 kind: livetv_source
 category: live_tv
 repo: https://github.com/drondeseries/ether-live-events
 author: drondeseries
-license: MIT
+license: GPL-3.0-only
 capabilities:
   - livetv_channels
   - live_events
+  - screens
   - ui
 permissions:
   network:
     - "operator"
     - "site.api.espn.com"
+    - "site.web.api.espn.com"
     - "a.espncdn.com"
+    - "www.espn.com"
+    - "www.sync2cal.com"
+    - "openboxing.org"
     - "api.tickarr.com"
   secrets:
     - "xtreamPassword"
     - "backupXtreamPassword"
 versions:
+  - version: 0.11.1
+    url: https://github.com/drondeseries/ether-live-events/releases/download/v0.11.1/community.live-events-0.11.1.etherpkg
+    sha256: 6b2b3691ea7f9dcdcaa03e097fccb89504485cc2cbc496d1f66ce52834541c2c
+    releasedAt: "2026-12-28T03:52:55Z"
+    minEther: 0.3.21
   - version: 0.10.8
     url: https://github.com/drondeseries/ether-live-events/releases/download/v0.10.8/community.live-events-0.10.8.etherpkg
     sha256: f8ae1f13aef28c99aac0bcd80e997bfbcaf053ec5535cd68c79a6d502a22a9a1
