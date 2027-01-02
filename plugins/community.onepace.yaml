@@ -18,6 +18,11 @@ permissions:
     sources: search
     catalog: read
 versions:
+    - version: 1.0.7
+      url: https://github.com/willych/ether-plugin-one-pace/releases/download/v1.0.7/community.onepace-1.0.7.etherpkg
+      sha256: 280e112e57a65cd7788fabfd559934dfa561a3693079bf2d4916f309002f4599
+      releasedAt: '2027-01-02T08:52:26Z'
+      minEther: 0.3.22
     - version: 1.0.6
       url: https://github.com/willych/ether-plugin-one-pace/releases/download/v1.0.6/community.onepace-1.0.6.etherpkg
       sha256: f8fec3c6cfbefe7f8af05f1888396146467df787c9b4c58c78c5888d7171fbcb
