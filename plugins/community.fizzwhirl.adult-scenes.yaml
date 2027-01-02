@@ -36,6 +36,30 @@ permissions:
     - javstashApiKey
     - vrPassword
 versions:
+  - version: 2.1.1
+    url: https://github.com/FizzWhirl/ether-adult-scenes-plugin/releases/download/v2.1.1/adult-scenes-2.1.1.etherpkg
+    sha256: 9d200378c9fa68d5d8c5afc5ceceefa162e82cee0f812791f5950ea56c15f5e1
+    releasedAt: '2027-01-02T19:20:42Z'
+    minEther: 0.4.2
+    permissions:
+      network:
+        - stashdb.org
+        - api.theporndb.net
+        - cdn.theporndb.net
+        - thumb.theporndb.net
+        - theporndb.net
+        - javstash.org
+        - operator
+      secrets:
+        - stashdbApiKey
+        - theporndbApiKey
+        - javstashApiKey
+        - vrPassword
+      sources: acquire+check
+      media: probe
+      folders: read
+      ai: complete+search
+      storage: durable
   - version: 2.1.0
     url: https://github.com/FizzWhirl/ether-adult-scenes-plugin/releases/download/v2.1.0/adult-scenes-2.1.0.etherpkg
     sha256: 8ab9f3e6f41b389c6f9961db32f1de74fa4609f2beb6613c45ad2ba5fb9f33ef
