@@ -1,0 +1,43 @@
+id: community.fizzwhirl.retro-games
+name: Retro Games
+summary: "Browse a catalogue of retro games in the Argosy and Grout handheld apps, and download them from your chosen sources."
+description: "A catalogue of verified retro games for your handheld, with downloads from your chosen sources. Saves sync between your devices. Works with the Argosy and Grout apps."
+kind: content
+category: sources
+icon: https://raw.githubusercontent.com/FizzWhirl/ether-retro-games-plugin/v1.0.2/icon.svg
+repo: https://github.com/FizzWhirl/ether-retro-games-plugin
+author: FizzWhirl
+license: MIT
+capabilities:
+    - catalog_provider
+    - kind_resolver
+    - frontend_adapter
+permissions:
+    network:
+        - archive.org
+        - '*.archive.org'
+        - raw.githubusercontent.com
+        - hasheous.org
+        - nopaystation.com
+        - tic80.com
+        - '*.dl.playstation.net'
+        - minerva-archive.org
+        - github.com
+        - release-assets.githubusercontent.com
+        - id.twitch.tv
+        - api.igdb.com
+        - retroachievements.org
+    catalog: read
+    sources: search+check
+    ai: complete+search
+    storage: durable
+    secrets:
+        - archiveOrgPassword
+        - igdbClientSecret
+        - raApiKey
+versions:
+    - version: 1.0.2
+      url: https://github.com/FizzWhirl/ether-retro-games-plugin/releases/download/v1.0.2/retro-games-1.0.2.etherpkg
+      sha256: 48fd87038389c89218ecc441977dfa8fd880a4201862ba07f1b88cddcf27134c
+      releasedAt: "2026-12-28T00:48:39Z"
+      minEther: 0.4.2
